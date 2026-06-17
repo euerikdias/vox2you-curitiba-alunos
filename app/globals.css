@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --color-primary: #00B3B2;
+  --color-accent: #FFA800;
+  --color-dark: #000000;
+  --color-light: #F9F9F9;
+  --color-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .container-tight {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #00B3B2;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #008e8d;
+}
+
+/* ── ShinyTitle rotating-border animation ────────────────────────────── */
+@property --shiny-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes shiny-spin {
+  to { --shiny-angle: 360deg; }
+}
+
+.shiny-title-ring {
+  background: conic-gradient(
+    from var(--shiny-angle),
+    #00B3B2 0%,
+    #FFA800 25%,
+    #ffffff 50%,
+    #FFA800 75%,
+    #00B3B2 100%
+  );
+  animation: shiny-spin 3s linear infinite;
+}
